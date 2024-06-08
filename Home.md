@@ -15,6 +15,6 @@ You can install __ecx__ with the following command:
 go install github.com/demingongo/ecx@latest
 ```
 
-To install  a specific [release version](https://github.com/demingongo/ecx/releases) (_e.g.: v0.1.1_):
+To install  a specific [release version](https://github.com/demingongo/ecx/releases) (_e.g.: v0.1.2_):
 ```sh
-go install github.com/demingongo/ecx@v0.1.1
+go install github.com/demingongo/ecx@v0.1.2
