@@ -105,7 +105,8 @@ apiVersion: 0.1
 List of listeners to create.
 - `value`: path to the JSON file defining the listener.
 - `key`: Optional. Can be used to reference that listener elsewhere in the file.
-- `loadBalancer`: Optional. Can be defined in the JSON file (_LoadBalancerArn_). If defined in _ecx.yaml_, it's value should be a load balancer arn or a reference (_`ref:`_)
+- `loadBalancer`: Optional. Can be defined in the JSON file (_`LoadBalancerArn`_). If defined in _ecx.yaml_, its value should be a load balancer arn or a reference (_`ref:`_)
+- `targetGroup`: Optional. Can be defined in the JSON file (_`LoadBalancerArn`_). If defined in _ecx.yaml_, its value should be a target group arn or a reference (_`ref:`_). It will be used as a forward target for the default rule of the listener.
 
 Example:
 ```yaml
