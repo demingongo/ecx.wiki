@@ -90,6 +90,15 @@ flows:
     healthCheckGracePeriodSeconds: 300 # required if "targetGroup" is defined and if that property isn't already defined in "services/service2.json"
 ```
 
+## header
+
+Required
+
+```yaml
+api: ecx
+apiVersion: 0.1
+```
+
 ## targetGroups
 
 List of target groups to deploy.
