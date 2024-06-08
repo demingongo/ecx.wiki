@@ -1,0 +1,80 @@
+# ecx.yaml
+
+```yaml
+# header
+api: ecx
+apiVersion: 0.1
+
+# elbv2 target groups
+#
+# If a target group already exists with the same
+# name, it won't create it and will use the already
+# existing as a reference
+targetGroups:
+  - key: tg-app # optional reference
+    value: targetgroups/tg-app.json
+  - key: tg-app2 # optional reference
+    value: targetgroups/tg-app2.json
+
+# elbv2 load balancers
+#
+# If a load balancer already exists with the same
+# name, it won't create it and will use the already
+# existing as a reference
+loadBalancers:
+  - key: alb # optional reference
+    value: loadbalancers/alb.json
+
+# elbv2 listeners
+listeners:
+  - key: http-alb # optional reference
+    value: listeners/httplistener.json
+    loadBalancer: ref:alb # use referenced load balancer or load balancer arn or defined in the JSON file
+    targetGroup: ref:tg-app2 # use referenced target group or target group arn or defined in the JSON file
+    rules:
+      - value: rules/rule.json
+        priority: 1
+        targetGroup: ref:tg-app
+
+# flows:
+#
+# A flow could be
+# - rules, targetGroup and service
+# - rules and targetGroup
+# - targetGroup and service
+# - targetGroup
+# - or service
+#
+# If you specify "targetGroup" and "service",
+# the service should have a container port mapping 
+# named "http" in its task definition.
+flows:
+  - service: services/service1.json
+    targetGroup: ref:tg-app # use referenced target group or load balancer arn
+  - service: services/service2.json
+    targetGroup: ref:tg-app2
+    healthCheckGracePeriodSeconds: 300 # required if "targetGroup" is defined and if that property isn't already defined in "services/service2.json"
+```
+
+If you would rather define the listener `rules` in the `flow` section, you can:
+```yaml
+...
+
+# elbv2 listeners
+listeners:
+  - key: http-alb # optional reference
+    value: listeners/httplistener.json
+    loadBalancer: ref:alb # use referenced load balancer or load balancer arn or defined in the JSON file
+    targetGroup: ref:tg-app2 # use referenced target group or target group arn or defined in the JSON file
+
+flows:
+  - service: services/service1.json
+    targetGroup: ref:tg-app # use referenced target group or load balancer arn
+    rules:
+      - value: rules/rule.json
+        priority: 1
+        listener: ref:http-alb # use referenced listener or listener arn
+  - service: services/service2.json
+    targetGroup: ref:tg-app2
+    healthCheckGracePeriodSeconds: 300 # required if "targetGroup" is defined and if that property isn't already defined in "services/service2.json"
+```
