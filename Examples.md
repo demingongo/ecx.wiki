@@ -100,12 +100,34 @@ apiVersion: 0.1
 
 ## flows
 
+List of flows to deploy.
+- `service`: path to the JSON file defining the ecs service.
+- `healthCheckGracePeriodSeconds`: Optional. Can be defined in the JSON file of the service (_`healthCheckGracePeriodSeconds`_). It is required (in the JSON file or ecx.yaml) if a target group is defined.
+- `targetGroup`: Optional. Can be defined in the JSON file. If defined in _ecx.yaml_, its value should be a reference (_`ref:`_) or a path to a JSON file defining the target group.
+- `rules`: Optional. List of listener rules.
+    - `value`: path to the JSON file defining the rule.
+    - `priority`: Optional. Can be defined in the JSON file (_`Priority`_). The rule priority in the listener.
+    - `listener`: Optional. Can be defined in the JSON file (_`ListenerArn`_). If defined in _ecx.yaml_, its value should be a listener arn or a reference (_`ref:`_).
+
+```yaml
+flows:
+  - service: services/service1.json
+    targetGroup: ref:tg-app
+    rules:
+      - value: rules/rule.json
+        priority: 1
+        listener: ref:http-alb
+  - service: services/service2.json
+    targetGroup: ref:tg-app2
+    healthCheckGracePeriodSeconds: 300
+```
+
 ## listeners
 
 List of listeners to create.
 - `value`: path to the JSON file defining the listener.
 - `key`: Optional. Can be used to reference that listener elsewhere in the file.
-- `loadBalancer`: Optional. Can be defined in the JSON file (_`LoadBalancerArn`_). If defined in _ecx.yaml_, its value should be a load balancer arn or a reference (_`ref:`_)
+- `loadBalancer`: Optional. Can be defined in the JSON file (_`LoadBalancerArn`_). If defined in _ecx.yaml_, its value should be a load balancer arn or a reference (_`ref:`_).
 - `targetGroup`: Optional. Can be defined in the JSON file (_`TargetGroupArn`_). If defined in _ecx.yaml_, its value should be a target group arn or a reference (_`ref:`_). It will be used as a forward target for the default rule of the listener.
 - `rules`: Optional. List of rules for the listener.
     - `value`: path to the JSON file defining the rule.
