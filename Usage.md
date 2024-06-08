@@ -35,7 +35,12 @@ ecx apply
 
 ## update-service
 
+Update an ECS service.
+
 ### Usage
 ```sh
 ecx update-service --cluster <cluster-name>
+```
+```sh
+ecx update-service --cluster <cluster-name> --service <ecs-service-arn>
 ```
