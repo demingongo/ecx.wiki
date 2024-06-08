@@ -125,3 +125,15 @@ targetGroups:
   - key: tg-app2
     value: targetgroups/tg-app2.json
 ```
+
+## taskDefinitions
+
+List of task definitions to register.
+- the path to the JSON file defining the task definition.
+
+Example:
+```yaml
+taskDefinitions:
+  - taskdefinitions/taskdefinition.json
+  - taskdefinitions/taskdefinition2.json
+```
