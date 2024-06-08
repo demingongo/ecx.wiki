@@ -4,7 +4,7 @@ __ecx__ is a set of commands that help you deploy your applications on AWS EC2/E
 
 # Prerequisites
 
-- [__aws cli__](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) version 2 (_installed and configured_)
+- [__aws cli__](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) version 2 (_installed and [configured](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-quickstart.html)_)
 - [__Go__](https://go.dev/doc/install) version 1.22.2 or superior. 
 
 # Installation
