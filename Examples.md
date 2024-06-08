@@ -79,9 +79,7 @@ flows:
     healthCheckGracePeriodSeconds: 300 # required if "targetGroup" is defined and if that property isn't already defined in "services/service2.json"
 ```
 
-## Sections
-
-### targetGroups
+## targetGroups
 
 List of target groups to deploy.
 - `value`: the path to the JSON file defining the target group.
