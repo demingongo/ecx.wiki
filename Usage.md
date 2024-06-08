@@ -28,6 +28,8 @@ ecx
 
 ## apply
 
+Apply an ecx.yaml project file.
+
 ### Usage
 ```sh
 ecx apply
