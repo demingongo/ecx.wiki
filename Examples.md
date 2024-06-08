@@ -36,6 +36,17 @@ listeners:
         priority: 1
         targetGroup: ref:tg-app
 
+# cloudwatch log groups
+logGroups:
+  - group: /etc/app
+    retention: 1
+  - group: /etc/app2
+
+# ecs task definitions
+taskDefinitions:
+  - taskdefinitions/taskdefinition.json
+  - taskdefinitions/taskdefinition2.json
+
 # flows:
 #
 # A flow could be
