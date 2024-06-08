@@ -92,7 +92,7 @@ flows:
 
 ## header
 
-Required
+Required.
 
 ```yaml
 api: ecx
