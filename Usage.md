@@ -28,7 +28,7 @@ ecx
 
 ## apply
 
-Apply an ecx.yaml project file.
+Apply an [ecx.yaml](https://github.com/demingongo/ecx/wiki/Examples#ecxyaml) project file.
 
 ### Usage
 ```sh
