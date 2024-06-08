@@ -99,11 +99,24 @@ api: ecx
 apiVersion: 0.1
 ```
 
+## loadBalancers
+
+List of load balancers to deploy.
+- `value`: the path to the JSON file defining the load balancer.
+- `key`: Optional. Can be used to reference that load balancer elsewhere in the file.
+
+Example:
+```yaml
+loadBalancers:
+  - key: alb
+    value: loadbalancers/alb.json
+```
+
 ## targetGroups
 
 List of target groups to deploy.
 - `value`: the path to the JSON file defining the target group.
-- `key`: Optional. Can be used to reference that target group elsewhere in the file
+- `key`: Optional. Can be used to reference that target group elsewhere in the file.
 
 Example:
 ```yaml
