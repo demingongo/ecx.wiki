@@ -27,8 +27,7 @@ loadBalancers:
 
 # elbv2 listeners
 listeners:
-  - key: http-alb # optional reference
-    value: listeners/httplistener.json
+  - value: listeners/httplistener.json
     loadBalancer: ref:alb # use referenced load balancer or load balancer arn or defined in the JSON file
     targetGroup: ref:tg-app2 # use referenced target group or target group arn or defined in the JSON file
     rules:
@@ -73,7 +72,7 @@ If you would rather define the listener `rules` in the `flow` section, you can:
 
 # elbv2 listeners
 listeners:
-  - key: http-alb # optional reference
+  - key: http-alb # reference
     value: listeners/httplistener.json
     loadBalancer: ref:alb # use referenced load balancer or load balancer arn or defined in the JSON file
     targetGroup: ref:tg-app2 # use referenced target group or target group arn or defined in the JSON file
@@ -97,6 +96,24 @@ Required.
 ```yaml
 api: ecx
 apiVersion: 0.1
+```
+
+## flows
+
+## listeners
+
+List of listeners to create.
+- `value`: path to the JSON file defining the listener.
+- `key`: Optional. Can be used to reference that listener elsewhere in the file.
+- `loadBalancer`: Optional. Can be defined in the JSON file (_LoadBalancerArn_). If defined in _ecx.yaml_, it's value should be a load balancer arn or a reference (_`ref:`_)
+
+Example:
+```yaml
+listeners:
+  - key: http-alb
+    value: listeners/httplistener.json
+    loadBalancer: ref:alb
+    targetGroup: ref:tg-app2
 ```
 
 ## loadBalancers
