@@ -119,6 +119,10 @@ listeners:
     value: listeners/httplistener.json
     loadBalancer: ref:alb
     targetGroup: ref:tg-app2
+    rules:
+      - value: rules/rule.json
+        priority: 1
+        targetGroup: ref:tg-app
 ```
 
 ## loadBalancers
