@@ -2,11 +2,20 @@
 
 __ecx__ uses a concept of __flows__ where a __flow__ defines a request's path from a load balancer listener rule (EC2), to a target group (EC2), to a service (ECS). 
 
-You can deploy a flow or part of it using __ecx__ commands.
+Assuming you already have an ECS cluster with at least one infrastructure, you can deploy a flow using __ecx__ commands.
+
+The first thing you need to do is writing your JSON files for:
+
+- load balancers
+- target groups
+- listeners
+- listener rules
+- task definitions
+- and/or services
 
 # Commands
 
-## root
+## ecx
 
 The root command helps you deploying a flow.
 
@@ -17,4 +26,14 @@ ecx
 
 ## apply
 
+### Usage
+```sh
+ecx apply
+```
+
 ## update-service
+
+### Usage
+```sh
+ecx update-service --cluster <cluster-name>
+```
