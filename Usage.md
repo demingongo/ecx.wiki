@@ -15,6 +15,8 @@ The first thing you need to do is writing your JSON files for:
 
 # Commands
 
+For each command, you can use the flag `--help` or `-h` to get a description.
+
 ## ecx
 
 The root command helps you deploying a flow.
