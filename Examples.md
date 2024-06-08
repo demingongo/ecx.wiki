@@ -112,6 +112,20 @@ loadBalancers:
     value: loadbalancers/alb.json
 ```
 
+## logGroups
+
+List of cloudwatch log groups to create.
+- `group`: name of the group.
+- `retention`: Optional. Log retention in days.
+
+Example:
+```yaml
+logGroups:
+  - group: /etc/app
+    retention: 1
+  - group: /etc/app2
+```
+
 ## targetGroups
 
 List of target groups to deploy.
