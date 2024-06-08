@@ -102,7 +102,7 @@ apiVersion: 0.1
 ## loadBalancers
 
 List of load balancers to deploy.
-- `value`: the path to the JSON file defining the load balancer.
+- `value`: path to the JSON file defining the load balancer.
 - `key`: Optional. Can be used to reference that load balancer elsewhere in the file.
 
 Example:
@@ -115,7 +115,7 @@ loadBalancers:
 ## targetGroups
 
 List of target groups to deploy.
-- `value`: the path to the JSON file defining the target group.
+- `value`: path to the JSON file defining the target group.
 - `key`: Optional. Can be used to reference that target group elsewhere in the file.
 
 Example:
@@ -129,7 +129,7 @@ targetGroups:
 ## taskDefinitions
 
 List of task definitions to register.
-- the path to the JSON file defining the task definition.
+- path to the JSON file defining the task definition.
 
 Example:
 ```yaml
