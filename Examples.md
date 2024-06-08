@@ -78,3 +78,19 @@ flows:
     targetGroup: ref:tg-app2
     healthCheckGracePeriodSeconds: 300 # required if "targetGroup" is defined and if that property isn't already defined in "services/service2.json"
 ```
+
+## Sections
+
+### targetGroups
+
+List of target groups to deploy.
+- `value`: the path to the JSON file defining the target group.
+- `key`: Optional. Can be used to reference that target group elsewhere in the file
+
+Example:
+```yaml
+targetGroups:
+  - value: targetgroups/tg-app.json
+  - key: tg-app2
+    value: targetgroups/tg-app2.json
+```
